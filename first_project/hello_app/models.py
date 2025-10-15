@@ -2,7 +2,8 @@ from django.db import models
 
 
 class Flight(models.Model):
-    date = models.DateField(verbose_name='Дата')
+    date_to = models.DateField(verbose_name='Дата вылетады')
+    date_from = models.DateField(verbose_name='Дата прибытия')
     price = models.DecimalField(verbose_name='Цена', max_digits=10, decimal_places=2)  
     flight_time = models.TimeField(verbose_name='Время в пути')
 
@@ -12,8 +13,7 @@ class Flight(models.Model):
         ordering = ["date", "price"]
         indexes = [
             models.Index(fields=["date"]),
-            models.Index(fields=["price"]),
-            models.Index(fields=["flight_time"])
+            models.Index(fields=["price"])
         ]
     
     def __str__(self):  
@@ -29,7 +29,6 @@ class Hotel(models.Model):
         verbose_name_plural = "Отели"
         ordering = ["price"]
         indexes = [
-            models.Index(fields=["name"]),
             models.Index(fields=["place"]),
             models.Index(fields=["price"])
         ]
@@ -40,7 +39,7 @@ class Hotel(models.Model):
 class Client(models.Model):
     name = models.CharField('Имя', max_length=25)
     last_name = models.CharField('Фамилия', max_length=25)
-    father_name = models.CharField('Отчество', max_length=25)
+    father_name = models.CharField('Отчество', max_length=25, blank=True)
     phone_number = models.CharField('Номер телефона', max_length=11)
     mail = models.EmailField('Почта', max_length=100) 
 
@@ -60,7 +59,8 @@ class Tour(models.Model):
     name = models.CharField(verbose_name='Название тура', max_length=100) 
     price = models.DecimalField(verbose_name='Цена', max_digits=10, decimal_places=2)
     hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, verbose_name='Отель')  
-    flight = models.ForeignKey(Flight, on_delete=models.CASCADE, verbose_name='Перелет')  
+    flight = models.ForeignKey(Flight, on_delete=models.CASCADE, verbose_name='Перелет') 
+
 
     class Meta:
         verbose_name = "Тур"
